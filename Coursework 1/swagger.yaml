@@ -1,0 +1,157 @@
+openapi: 3.0.0
+info:
+  title: Alumni Influencers Web API
+  description: API to serve data to the AR client for Alumni Influencers setup, including Auth, Profiles, and Blind Bidding.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      summary: Register user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  description: Must be a .edu or .ac.uk university email
+                password:
+                  type: string
+                role:
+                  type: string
+                  enum: [student, alumni]
+      responses:
+        '200':
+          description: Registration successful, verification email sent
+        '400':
+          description: Bad request / Invalid email
+  /auth/login:
+    post:
+      summary: Login user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Logged in successfully, returns JWT
+        '401':
+          description: Invalid credentials
+  /profile:
+    get:
+      summary: Get all profiles
+      security: []
+      responses:
+        '200':
+          description: A list of profiles
+    post:
+      summary: Create or update current user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bio:
+                  type: string
+                linkedInUrl:
+                  type: string
+                degrees:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      title:
+                        type: string
+                      institution:
+                        type: string
+                      year:
+                        type: string
+      responses:
+        '200':
+          description: Profile upated successfully
+  /profile/me:
+    get:
+      summary: Get current user profile
+      responses:
+        '200':
+          description: User profile object
+        '404':
+          description: Profile not found
+  /profile/upload-image:
+    post:
+      summary: Upload profile image
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Image uploaded successfully
+  /bid:
+    post:
+      summary: Place a bid on the platform (Alumni ONLY)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amount
+              properties:
+                amount:
+                  type: number
+      responses:
+        '200':
+          description: Bid placed, returns feedback Winning/Losing
+  /bid/status:
+    get:
+      summary: Get own bid status for today
+      responses:
+        '200':
+          description: Returns Winning or Losing
+  /featured-alumni:
+    get:
+      summary: Get a list of featured alumni
+      security: []
+      responses:
+        '200':
+          description: Returns an array of featured alumni profiles
