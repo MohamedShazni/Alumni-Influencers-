@@ -18,6 +18,9 @@ exports.upsertProfile = async (req, res) => {
   try {
     const { bio, linkedInUrl, degrees, certifications, licences, courses, employmentHistory } = req.body;
 
+    console.log(`Updating profile for user: ${req.user.id}`);
+    console.log(`Request Body: ${JSON.stringify(req.body, null, 2)}`);
+
     const profileFields = {
       user: req.user.id,
       bio,
@@ -37,7 +40,8 @@ exports.upsertProfile = async (req, res) => {
 
     res.status(200).json({ success: true, data: profile });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
+    console.error(`Profile Update Error: ${err.message}`);
+    res.status(400).json({ success: false, error: err.message });
   }
 };
 
