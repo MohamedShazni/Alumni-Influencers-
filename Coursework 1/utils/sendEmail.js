@@ -1,22 +1,26 @@
-const nodemailer = require('nodemailer');
+const nodemailer = require("nodemailer");
 
 const sendEmail = async (options) => {
   const transporter = nodemailer.createTransport({
-    service: process.env.EMAIL_SERVICE,
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false, // Use TLS
     auth: {
       user: process.env.EMAIL_USERNAME,
-      pass: process.env.EMAIL_PASSWORD
-    }
+      pass: process.env.EMAIL_PASSWORD,
+    },
   });
 
   const message = {
-    from: `${process.env.EMAIL_FROM} <${process.env.EMAIL_FROM}>`,
+    from: `${process.env.FROM_NAME || "Alumni Network"} <${process.env.EMAIL_USERNAME}>`,
     to: options.email,
     subject: options.subject,
-    text: options.message
+    text: options.message,
+    html: options.html,
   };
 
-  await transporter.sendMail(message);
+  const info = await transporter.sendMail(message);
+  console.log("Message sent: %s", info.messageId);
 };
 
 module.exports = sendEmail;
