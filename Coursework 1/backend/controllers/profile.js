@@ -67,7 +67,20 @@ exports.uploadProfileImage = async (req, res) => {
 
 exports.getProfiles = async (req, res) => {
   try {
-    const profiles = await Profile.find().populate('user', ['name', 'email', 'role']);
+    const match = {};
+    if (req.query.programme) {
+      match['degrees.title'] = { $regex: req.query.programme, $options: 'i' };
+    }
+    if (req.query.graduationDate) {
+      const start = new Date(`${req.query.graduationDate}-01-01`);
+      const end = new Date(`${req.query.graduationDate}-12-31`);
+      match['degrees.completionDate'] = { $gte: start, $lte: end };
+    }
+    if (req.query.industrySector) {
+      match['industrySector'] = req.query.industrySector;
+    }
+
+    const profiles = await Profile.find(match).populate('user', ['name', 'email', 'role']);
     res.status(200).json({ success: true, count: profiles.length, data: profiles });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
