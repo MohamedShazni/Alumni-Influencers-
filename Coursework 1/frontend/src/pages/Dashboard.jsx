@@ -7,12 +7,34 @@ const Dashboard = () => {
   const [stats, setStats] = useState({ alumni: 0, jobs: 0, certifications: 0 });
 
   useEffect(() => {
-    // Mock fetching basic stats, could be extended to real API
-    setStats({
-      alumni: 1245,
-      jobs: 890,
-      certifications: 340
-    });
+    const fetchStats = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const res = await axios.get('http://localhost:5000/profile', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        
+        const profiles = res.data.data;
+        
+        let totalJobs = 0;
+        let totalCerts = 0;
+
+        profiles.forEach(p => {
+          if (p.employmentHistory && p.employmentHistory.length > 0) totalJobs++;
+          if (p.certifications) totalCerts += p.certifications.length;
+        });
+
+        setStats({
+          alumni: profiles.length,
+          jobs: totalJobs,
+          certifications: totalCerts
+        });
+      } catch (err) {
+        console.error('Failed to fetch dashboard stats', err);
+      }
+    };
+
+    fetchStats();
   }, []);
 
   return (
