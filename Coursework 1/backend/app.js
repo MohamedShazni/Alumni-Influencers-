@@ -44,6 +44,7 @@ app.use("/profile", require("./routes/profile"));
 app.use("/bid", require("./routes/bid"));
 app.use("/featured-alumni", require("./routes/featured-alumni"));
 app.use("/stats", require("./routes/stats"));
+app.use("/analytics", require("./routes/analytics"));
 
 // Central Error Handling Middleware
 app.use((err, req, res, next) => {

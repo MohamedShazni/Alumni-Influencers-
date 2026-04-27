@@ -36,7 +36,10 @@ const ProfileSchema = new mongoose.Schema({
     current: { type: Boolean, default: false }
   }],
   profileImageUrl: { type: String, default: 'default.jpg' },
-  attendedUniversityEvent: { type: Boolean, default: false }
+  attendedUniversityEvent: { type: Boolean, default: false },
+  skills: [{ type: String }],
+  industrySector: { type: String },
+  location: { type: String }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Profile', ProfileSchema);
