@@ -5,17 +5,27 @@ import Layout from '../components/Layout';
 const ViewAlumni = () => {
   const [alumni, setAlumni] = useState([]);
   const [loading, setLoading] = useState(true);
+  
+  // Filter States
+  const [programme, setProgramme] = useState('');
+  const [graduationDate, setGraduationDate] = useState('');
+  const [industrySector, setIndustrySector] = useState('');
 
   useEffect(() => {
     fetchAlumni();
-  }, []);
+  }, [programme, graduationDate, industrySector]);
 
   const fetchAlumni = async () => {
     try {
       const token = localStorage.getItem('token');
-      // Use the generic profile endpoint
+      // Use the generic profile endpoint with query params
       const res = await axios.get('http://localhost:5000/profile', {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
+        params: {
+          programme: programme || undefined,
+          graduationDate: graduationDate || undefined,
+          industrySector: industrySector || undefined
+        }
       });
       setAlumni(res.data.data);
     } catch (err) {
@@ -27,9 +37,49 @@ const ViewAlumni = () => {
 
   return (
     <Layout>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">Alumni Directory</h1>
-        <p className="text-slate-500 mt-1">Browse and filter alumni profiles.</p>
+      <div className="mb-8 flex justify-between items-end">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-800">Alumni Directory</h1>
+          <p className="text-slate-500 mt-1">Browse and filter alumni profiles.</p>
+        </div>
+      </div>
+
+      {/* Filters Section */}
+      <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6 flex space-x-4">
+        <div className="flex-1">
+          <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Programme</label>
+          <input 
+            type="text" 
+            placeholder="e.g. Computer Science" 
+            className="w-full p-2 border border-slate-200 rounded outline-none focus:border-blue-500"
+            value={programme}
+            onChange={(e) => setProgramme(e.target.value)}
+          />
+        </div>
+        <div className="flex-1">
+          <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Graduation Year</label>
+          <input 
+            type="number" 
+            placeholder="e.g. 2023" 
+            className="w-full p-2 border border-slate-200 rounded outline-none focus:border-blue-500"
+            value={graduationDate}
+            onChange={(e) => setGraduationDate(e.target.value)}
+          />
+        </div>
+        <div className="flex-1">
+          <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Industry Sector</label>
+          <select 
+            className="w-full p-2 border border-slate-200 rounded outline-none focus:border-blue-500 bg-white"
+            value={industrySector}
+            onChange={(e) => setIndustrySector(e.target.value)}
+          >
+            <option value="">All Sectors</option>
+            <option value="Technology">Technology</option>
+            <option value="Finance">Finance</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+          </select>
+        </div>
       </div>
 
       <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
