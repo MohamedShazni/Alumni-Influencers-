@@ -1,8 +1,29 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Home, PieChart, Users, LogOut } from 'lucide-react';
+import { Home, PieChart, Users, LogOut, UserCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 
 const Layout = ({ children }) => {
   const navigate = useNavigate();
+  const [userData, setUserData] = useState({ name: 'Loading...', role: '' });
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        const res = await axios.get('http://localhost:5000/profile/me', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.data && res.data.data && res.data.data.user) {
+          setUserData(res.data.data.user);
+        }
+      } catch (err) {
+        console.error('Failed to fetch user data', err);
+      }
+    };
+    fetchProfile();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -30,11 +51,23 @@ const Layout = ({ children }) => {
             <span>Alumni Directory</span>
           </Link>
         </nav>
-        <div className="p-4">
-          <button onClick={handleLogout} className="flex items-center space-x-3 p-3 w-full rounded-lg text-red-400 hover:bg-slate-800 transition-colors cursor-pointer">
-            <LogOut size={20} />
-            <span>Logout</span>
-          </button>
+        <div className="p-4 bg-gray-800 border-t border-gray">
+          <div className="flex items-center justify-between cursor-pointer">
+            <div className="flex items-center space-x-3">
+              <UserCircle size={28} className="text-gray-500 hover:animate-pulse" />
+              <div className="flex flex-col">
+                <span className="text-sm font-semibold truncate">{userData.name}</span>
+                <span className="text-sm text-gray-400 capitalize">{userData.role}</span>
+              </div>
+            </div>
+            <button
+              onClick={handleLogout}
+              className="p-2 text-gray-400 hover:text-red-500 hover:bg-gray-800 rounded-lg transition-colors duration-200 cursor-pointer"
+              title="Logout"
+            >
+              <LogOut size={20} className={'hover:text-red-500 hover:animate-pulse'} />
+            </button>
+          </div>
         </div>
       </aside>
 
