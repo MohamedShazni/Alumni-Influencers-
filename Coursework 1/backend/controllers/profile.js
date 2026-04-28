@@ -16,7 +16,7 @@ exports.getMyProfile = async (req, res) => {
 
 exports.upsertProfile = async (req, res) => {
   try {
-    const { bio, linkedInUrl, degrees, certifications, licences, courses, employmentHistory } = req.body;
+    const { bio, linkedInUrl, degrees, certifications, licences, courses, employmentHistory, skills, industrySector, location } = req.body;
 
     console.log(`Updating profile for user: ${req.user.id}`);
     console.log(`Request Body: ${JSON.stringify(req.body, null, 2)}`);
@@ -29,7 +29,10 @@ exports.upsertProfile = async (req, res) => {
       certifications,
       licences,
       courses,
-      employmentHistory
+      employmentHistory,
+      skills,
+      industrySector,
+      location
     };
 
     let profile = await Profile.findOneAndUpdate(
