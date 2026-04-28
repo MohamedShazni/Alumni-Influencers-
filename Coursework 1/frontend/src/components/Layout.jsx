@@ -1,10 +1,11 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Home, PieChart, Users, LogOut, UserCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 const Layout = ({ children }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [userData, setUserData] = useState({ name: 'Loading...', role: '' });
 
   useEffect(() => {
@@ -30,6 +31,8 @@ const Layout = ({ children }) => {
     navigate('/');
   };
 
+  const isActive = (path) => location.pathname === path;
+
   return (
     <div className="flex h-screen bg-slate-50">
       {/* Sidebar */}
@@ -38,17 +41,21 @@ const Layout = ({ children }) => {
           <h1 className="text-2xl font-bold text-white tracking-wider">ALUMNI<span className="text-blue-500">PRO</span></h1>
         </div>
         <nav className="flex-1 px-4 space-y-2 mt-4">
-          <Link to="/dashboard" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">
+          <Link to="/dashboard" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/dashboard') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
             <Home size={20} />
             <span>Dashboard</span>
           </Link>
-          <Link to="/graphs" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">
+          <Link to="/graphs" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/graphs') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
             <PieChart size={20} />
             <span>Analytics</span>
           </Link>
-          <Link to="/alumni" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">
+          <Link to="/alumni" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/alumni') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
             <Users size={20} />
             <span>Alumni Directory</span>
+          </Link>
+          <Link to="/edit-profile" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/edit-profile') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
+            <UserCircle size={20} />
+            <span>Edit Profile</span>
           </Link>
         </nav>
         <div className="p-4 bg-gray-800 border-t border-gray">
