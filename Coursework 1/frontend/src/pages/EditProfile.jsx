@@ -157,6 +157,10 @@ const EditProfile = () => {
               <label className="block text-sm font-semibold text-slate-700 mb-1">Bio</label>
               <textarea name="bio" value={formData.bio} onChange={handleInputChange} rows="3" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-blue-500"></textarea>
             </div>
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1">LinkedIn URL</label>
+              <input type="url" name="linkedInUrl" value={formData.linkedInUrl} onChange={handleInputChange} placeholder="https://linkedin.com/in/username" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-blue-500" />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Location</label>
