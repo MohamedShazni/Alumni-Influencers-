@@ -12,7 +12,9 @@ const path = require("path");
 const app = express();
 
 // Security Middlewares
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: false,
+}));
 app.use(cors());
 
 // Rate Limiting
