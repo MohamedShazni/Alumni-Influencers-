@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import GraphsPage from './pages/GraphsPage';
 import ViewAlumni from './pages/ViewAlumni';
 import EditProfile from './pages/EditProfile';
+import BiddingPage from './pages/BiddingPage';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Route path="/graphs" element={<GraphsPage />} />
       <Route path="/alumni" element={<ViewAlumni />} />
       <Route path="/edit-profile" element={<EditProfile />} />
+      <Route path="/bidding" element={<BiddingPage />} />
     </Routes>
   );
 }
