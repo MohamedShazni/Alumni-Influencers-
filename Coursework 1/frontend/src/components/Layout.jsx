@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Home, PieChart, Users, LogOut, UserCircle } from 'lucide-react';
+import { Home, PieChart, Users, LogOut, UserCircle, Gavel } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -63,6 +63,10 @@ const Layout = ({ children }) => {
             <Link to="/alumni" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/alumni') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
               <Users size={20} />
               <span>Alumni Directory</span>
+            </Link>
+            <Link to="/bidding" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/bidding') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
+              <Gavel size={20} />
+              <span>Alumni Bidding</span>
             </Link>
             <Link to="/edit-profile" className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors ${isActive('/edit-profile') ? 'bg-blue-600 text-white hover:bg-blue-700' : ''}`}>
               <UserCircle size={20} />
