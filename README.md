@@ -342,26 +342,34 @@ Possible CW2 schema extensions:
 
 ```mermaid
 erDiagram
-  USER ||--o{ EVENT : owns
-  USER ||--o{ NOTIFICATION : receives
-  EVENT ||--o{ BID : contains
+	direction LR
+	USER {
+		string name  ""  
+		string email  ""  
+		string role  ""  
+		boolean isVerified  ""  
+		string password  ""  
+	}
 
-  EVENT {
-    ObjectId _id PK
-    String title
-    Date startDate
-    Date endDate
-    String description
-    Boolean isActive
-  }
-  NOTIFICATION {
-    ObjectId _id PK
-    ObjectId user FK
-    String type
-    String message
-    Boolean read
-    Date createdAt
-  }
+	BID {
+		number amount  ""  
+		string status  ""  
+		date createdAt  ""  
+	}
+
+	PROFILE {
+		string bio  ""  
+		string linkedInUrl  ""  
+		string profileImageUrl  ""  
+		string industrySector  ""  
+		string location  ""  
+		string skills  ""  
+		object degrees  ""  
+		object employmentHistory  ""  
+	}
+
+	USER||--o{BID:"places"
+	PROFILE}|--|{USER:"  "
 ```
 
 ### 7.5 CW2 Routing and Features
