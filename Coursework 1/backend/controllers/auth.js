@@ -39,7 +39,7 @@ exports.register = async (req, res, next) => {
     await user.save({ validateBeforeSave: false });
 
     // Send email
-    const verifyUrl = `${req.protocol}://${req.get("host")}/auth/verifyemail/${verifyToken}`;
+    const verifyUrl = `${process.env.FRONTEND_URL}/verify-email/${verifyToken}`;
     const message = `Please confirm your email by clicking the link: \n\n ${verifyUrl}`;
     const html = `
       <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
@@ -150,7 +150,7 @@ exports.forgotPassword = async (req, res) => {
     const resetToken = user.getResetPasswordToken();
     await user.save({ validateBeforeSave: false });
 
-    const resetUrl = `${req.protocol}://${req.get("host")}/auth/resetpassword/${resetToken}`;
+    const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
     const message = `You requested a password reset. Please click the link to reset: \n\n ${resetUrl}`;
     const html = `
       <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
