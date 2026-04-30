@@ -6,6 +6,9 @@ import GraphsPage from './pages/GraphsPage';
 import ViewAlumni from './pages/ViewAlumni';
 import EditProfile from './pages/EditProfile';
 import BiddingPage from './pages/BiddingPage';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import VerifyEmail from './pages/VerifyEmail';
 
 function App() {
   return (
@@ -17,6 +20,9 @@ function App() {
       <Route path="/alumni" element={<ViewAlumni />} />
       <Route path="/edit-profile" element={<EditProfile />} />
       <Route path="/bidding" element={<BiddingPage />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password/:token" element={<ResetPassword />} />
+      <Route path="/verify-email/:token" element={<VerifyEmail />} />
     </Routes>
   );
 }
