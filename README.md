@@ -315,7 +315,7 @@ flowchart LR
   A[Client] --> B[Express API]
   B --> C[Routes]
   C --> D[Controllers]
-  D --> E[Service Layer (Optional for CW2)]
+  D --> E["Service Layer (Optional for CW2)"]
   E --> F[Models / DB]
   F --> G[MongoDB]
   D --> H[External Services]
