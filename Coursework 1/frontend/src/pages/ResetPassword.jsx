@@ -70,11 +70,11 @@ const ResetPassword = () => {
                 <input
                   type="password"
                   className="w-full pl-10 p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="At least 6 characters"
+                  placeholder="At least 7 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  minLength={6}
+                  minLength={7}
                 />
               </div>
             </div>
