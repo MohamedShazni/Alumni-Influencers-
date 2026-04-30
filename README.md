@@ -372,15 +372,34 @@ erDiagram
 	PROFILE}|--|{USER:"  "
 ```
 
-### 7.5 CW2 Routing and Features
+### A. User Model (`User.js`)
+Stores authentication and core identity data.
+- **name**: String (Required)
+- **email**: String (Required, Unique, Regex validated)
+- **password**: String (Hashed via bcrypt, Hidden by default)
+- **role**: Enum ("student", "alumni", default: "student")
+- **isVerified**: Boolean
+- **verificationToken / resetPasswordToken**: Security tokens for account management
 
-New CW2 endpoints may include:
-- `/api/events` to list, create, and update alumni events
-- `/api/analytics` to return daily/monthly bid and usage statistics
-- `/api/notifications` to manage user alerts
-- `/api/admin/*` for administrator-only operations
+### B. Profile Model (`Profile.js`)
+Extends the User model with professional and portfolio data.
+- **user**: ObjectId (Reference to User model, Required, Unique)
+- **bio**: String (Professional summary)
+- **profileImageUrl**: String (Path to uploaded image)
+- **industrySector / location**: Strings (Used for dashboard analytics)
+- **skills**: Array of Strings (Tagging system)
+- **Nested Arrays**:
+    - **degrees**: `{ title, institution, completionDate }`
+    - **certifications**: `{ title, issuer, completionDate }`
+    - **employmentHistory**: `{ company, role, startDate, endDate, current }`
 
-The API design remains consistent with the existing route/controller pattern.
+### C. Bid Model (`Bid.js`)
+Handles the daily Blind Bidding competition.
+- **alumni**: ObjectId (Reference to User model)
+- **amount**: Number (Bid value in USD)
+- **status**: Enum ("pending", "winning", "outbid", "won", "lost")
+- **createdAt**: Date (Used to determine daily auction cycles)
+
 
 ---
 
