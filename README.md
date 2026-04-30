@@ -516,3 +516,20 @@ Key takeaways:
 - CW2 extension is mapped within the same report, preserving continuity
 
 > The architecture makes it easy to follow how requests travel from client to database, how business rules are enforced, and how future CW2 features can be added cleanly.
+
+### A. Dynamic Analytics Dashboard
+- **Real-time KPI Cards**: Implemented dynamic counters for Total Alumni, Employment Rates, and Industry Distribution using live MongoDB aggregations.
+- **Data Visualization**: Integrated Chart.js to provide visual insights into graduation trends and skill gaps across the alumni network.
+
+### B. Advanced Alumni Directory
+- **Server-Side Filtering**: Developed a robust filtering system allowing users to search by Programme, Graduation Year, and Industry Sector.
+- **Responsive UI**: A mobile-first table design that ensures accessibility across all device sizes.
+
+### C. Comprehensive Profile Management
+- **Image Upload System**: Integrated a secure profile picture upload flow using Multer and static file serving.
+- **Dynamic Portfolios**: Built a dynamic form system allowing alumni to manage arrays of Degrees, Employment History, and Skills without page reloads.
+
+### D. Blind Bidding System
+- **"Alumni of the Day" Auction**: A complete gamified system where alumni bid to be featured on the portal.
+- **Blind Logic**: Implemented "Winning vs Outbid" feedback without exposing competitor bid amounts.
+- **Diversity Constraints**: Coded server-side limits (3-4 wins per month) to ensure platform fairness and diversity.
