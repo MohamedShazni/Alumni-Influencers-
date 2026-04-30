@@ -10,7 +10,12 @@ const UserSchema = new mongoose.Schema({
     unique: true,
     match: [/.+\@.+\..+/, "Please add a valid email"],
   },
-  password: { type: String, required: true, select: false },
+  password: { 
+    type: String, 
+    required: [true, "Please add a password"], 
+    minlength: [7, "Password must be at least 7 characters"],
+    select: false 
+  },
   role: { type: String, enum: ["student", "alumni"], default: "student" },
   isVerified: { type: Boolean, default: false },
   verificationToken: String,
