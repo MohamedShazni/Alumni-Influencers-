@@ -207,6 +207,28 @@ const EditProfile = () => {
             </div>
           </div>
 
+          {/* Certifications Section */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold text-slate-800">Certifications</h3>
+              <button type="button" onClick={() => addArrayItem('certifications', { title: '', issuer: '', completionDate: '' })} className="text-blue-600 hover:text-blue-700 flex items-center space-x-1 text-sm font-medium cursor-pointer">
+                <Plus size={16} /> <span>Add Certification</span>
+              </button>
+            </div>
+            <div className="space-y-4">
+              {formData.certifications.map((cert, index) => (
+                <div key={index} className="flex flex-col md:flex-row gap-4 items-start border border-slate-100 p-4 rounded-lg bg-slate-50">
+                  <input type="text" placeholder="Certification Title" value={cert.title || ''} onChange={(e) => handleArrayChange(e, index, 'certifications', 'title')} className="flex-1 p-2 border border-slate-200 rounded outline-none focus:border-blue-500" />
+                  <input type="text" placeholder="Issuer" value={cert.issuer || ''} onChange={(e) => handleArrayChange(e, index, 'certifications', 'issuer')} className="flex-1 p-2 border border-slate-200 rounded outline-none focus:border-blue-500" />
+                  <input type="date" value={cert.completionDate ? cert.completionDate.split('T')[0] : ''} onChange={(e) => handleArrayChange(e, index, 'certifications', 'completionDate')} className="p-2 border border-slate-200 rounded outline-none focus:border-blue-500" />
+                  <button type="button" onClick={() => removeArrayItem(index, 'certifications')} className="p-2 text-red-500 hover:bg-red-50 rounded cursor-pointer">
+                    <Trash2 size={20} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Employment History Section */}
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
             <div className="flex justify-between items-center mb-4">
